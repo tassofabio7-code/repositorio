@@ -1,0 +1,510 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Cores */
+:root {
+  --primary: #0056d6;   /* Azul */
+  --secondary: #f5c400; /* Amarelo */
+  --light: #ffffff;     /* Branco */
+  --dark: #222;
+}
+
+/* Header */
+.header {
+  background: var(--secondary);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+.header .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+.nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  transition: 0.3s;
+}
+.nav a:hover {
+  color: var(--primary);
+}
+.nav .btn {
+  background: var(--primary);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+}
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* Hero */
+.hero {
+  height: 100vh;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.7)),
+              url("https://images.unsplash.com/photo-1604372055284-8d3a6d9d9bbf") no-repeat center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  padding: 0 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3); /* efeito leve extra */
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  animation: fadeIn 1.5s ease-out forwards;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.hero p {
+  font-size: 1.4rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+  color: #f0f0f0;
+}
+
+.btn-cta {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(30,144,255,0.4);
+}
+
+.btn-cta:hover {
+  background: #003ea0;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(30,144,255,0.6);
+}
+
+/* Animação fade-in */
+@keyframes fadeIn {
+  0% {opacity: 0; transform: translateY(20px);}
+  100% {opacity: 1; transform: translateY(0);}
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  .hero p {
+    font-size: 1.1rem;
+  }
+  .btn-cta {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* Sessões */
+section {
+  padding: 5rem 1rem;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+p {
+  color: #444;
+}
+
+/* Serviços */
+.servicos h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: var(--light);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.8rem;
+  color: var(--secondary);
+}
+
+.card p {
+  font-size: 1rem;
+  color: #444;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Formulário */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.form input,
+.form textarea {
+  padding: 1rem;
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  font-size: 1rem;
+  width: 100%;
+  transition: 0.3s;
+}
+
+.form input:focus,
+.form textarea:focus {
+  border-color: var(--secondary);
+  outline: none;
+  box-shadow: 0 0 5px rgba(30, 144, 255, 0.5); /* efeito azul */
+}
+
+.form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.form-buttons a {
+  flex: 1;
+  text-align: center;
+  background: var(--primary);
+  color: #fff;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.form-buttons a:hover {
+  background: var(--secondary);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Footer */
+.footer {
+  background: var(--secondary);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: var(--secondary);
+    width: 200px;
+    flex-direction: column;
+    padding: 1rem;
+  }
+  .nav.active {
+    display: flex;
+  }
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* Sobre + Vídeo Simplificado */
+#sobre-video {
+  background: var(--light);
+  padding: 5rem 1rem;
+}
+
+.sobre-video-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Texto */
+.sobre-texto {
+  flex: 1;
+  min-width: 300px;
+  color: #222;
+}
+
+.sobre-texto h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.sobre-texto p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+/* Vídeo */
+.sobre-video-box {
+  flex: 1;
+  min-width: 300px;
+  max-width: 600px;
+  height: 350px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.sobre-video-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .sobre-video-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sobre-video-box {
+    width: 100%;
+    height: auto;
+  }
+}
+
+
+
+/* Botão Entre em Contato */
+.botao-contato {
+  background: var(--light);
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.botao-contato .btn-cta {
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 15px rgba(30,144,255,0.4);
+  transition: all 0.3s ease;
+}
+
+.botao-contato .btn-cta:hover {
+  background: #003ea0;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(30,144,255,0.6);
+}
+
+
+/* Redes Sociais no final do site */
+.social-end {
+  background: var(--light);
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.social-end p {
+  margin: 0 0 0.5rem 0;
+  font-weight: 500;
+  font-size: 1rem;
+  color: #222;
+}
+
+.social-icons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.social-icons a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.social-icons img {
+  width: 45px;
+  height: 45px;
+}
+
+/* Seção Empresas Parceiras */
+.empresas {
+  background: var(--light);
+  padding: 5rem 1rem;
+  text-align: center;
+}
+
+.empresas h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: var(--primary);
+}
+
+/* Carrossel */
+.carousel {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 2rem;
+}
+
+.carousel-item {
+  flex: 0 0 auto;
+  width: 150px; /* largura padrão do logo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carousel-item img {
+  max-width: 100%;
+  max-height: 80px;
+  object-fit: contain;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.carousel-item img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* Esconde a barra de rolagem no Chrome, Edge, Safari */
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .carousel-item {
+    width: 120px;
+  }
+}
+
+
+/* Estilo específico para a logo no header */
+.logo-header img {
+  height: 50px; /* altura da logo, ajuste conforme necessário */
+  width: auto;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.logo-header img:hover {
+  transform: scale(1.05); /* leve efeito ao passar o mouse */
+}
